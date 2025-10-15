@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Vending Machine — Demo & Deliverables</title>
+  <meta name="description" content="Smart Vending Machine project: market research, supply chain, marketing poster, video, website, documentation and USP.">
+
+  <!-- Fonts & CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* --- Optional: Styling for Remove Button --- */
+    .remove-btn {
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .remove-btn:hover {
+      background-color: #cc0000;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ NAVIGATION BAR -->
+  <header>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-left">
+          <img src="https://media.istockphoto.com/id/540128370/vector/vintage-vending-machine-with-food-and-drinks-retro-style.jpg?s=612x612&w=0&k=20&c=_-h522_vXk6wVn8nGK4iD3fuDxrAW7a30kDK4aPonbQ=" 
+               alt="Smart Vending Machine" class="logo-img">
+          <div class="nav-logo">SV</div>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="snacks.html">Snacks</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container brand">
+      <div>
+        <h1>Smart Vending Machine — Concept & Demo</h1>
+        <p class="lead">A demo vending platform with market research, supply-chain workflow, marketing poster, and purchase simulation.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ✅ MAIN CONTENT -->
+  <main class="container">
+    <section id="products" class="grid"></section>
+
+    <aside class="cart">
+      <h2>Cart</h2>
+      <div id="cartItems">No items yet</div>
+      <div class="cart-total">Total: ₹<span id="total">0.00</span></div>
+      <button id="checkout" class="btn" disabled>Checkout</button>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <div>© 2025 Smart Vending — Prototype & Demo Website</div>
+  </footer>
+
+  <!-- ✅ SCRIPT -->
+  <script>
+    // Product list with images
+    const products = [
+      { id: 1, name: "Coca-Cola", price: 40, img : "C:/Users/laxmi/OneDrive/Desktop/vending machine/images/bisleri water.webp" },
+      { id: 2, name: "Lays Chips", price: 30, img: "images\lays chips.webp" },
+      { id: 3, name: "KitKat", price: 25, img: "images\kitkat.webp" },
+      { id: 4, name: "Bisleri Water", price: 20, img: "images\bisleri water.webp" },
+      { id: 5, name: "Red Bull", price: 120, img: "images\redbull.webp" }
+    ];
+
+    const productsSection = document.getElementById('products');
+    const cartItemsDiv = document.getElementById('cartItems');
+    const totalEl = document.getElementById('total');
+    const checkoutBtn = document.getElementById('checkout');
+
+    let cart = [];
+
+    // Render products
+    function renderProducts() {
+    productsSection.innerHTML = products.map(p => `
+        <div class="card">
+            <img src="${p.img}" alt="${p.name}" class="product-img">
+            <h3>${p.name}</h3>
+            <p>₹${p.price}</p>
+            <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+    `).join('');
+}
+
+    // Add to cart
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      updateCart();
+    }
+
+    // Remove from cart
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    // Update cart
+    function updateCart() {
+      if (cart.length === 0) {
+        cartItemsDiv.textContent = "No items yet";
+        totalEl.textContent = "0.00";
+        checkoutBtn.disabled = true;
+      } else {
+        cartItemsDiv.innerHTML = cart
+          .map((p, index) => `
+            <div>
+              ${p.name} - ₹${p.price}
+              <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+            </div>
+          `)
+          .join('');
+
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        totalEl.textContent = total.toFixed(2);
+        checkoutBtn.disabled = false;
+      }
+    }
+
+    // Checkout
+    checkoutBtn.addEventListener('click', () => {
+      alert("Thank you for your purchase!");
+      cart = [];
+      updateCart();
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
